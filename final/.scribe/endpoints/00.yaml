@@ -1,0 +1,412 @@
+name: 'Authentication — EV users'
+description: 'Phone + password accounts for drivers. New phones are verified with a 6-digit OTP (One-Time Password). The SMS gateway is stubbed: codes are written to `storage/logs/laravel.log`.'
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/auth/register
+    metadata:
+      custom: []
+      groupName: 'Authentication — EV users'
+      groupDescription: 'Phone + password accounts for drivers. New phones are verified with a 6-digit OTP (One-Time Password). The SMS gateway is stubbed: codes are written to `storage/logs/laravel.log`.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: Register
+      description: 'Creates a driver account with the `ev-user` role and sends an OTP to the phone. No token is returned until the phone is verified.'
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      full_name:
+        custom: []
+        name: full_name
+        description: 'Full name. Must not be greater than 255 characters.'
+        required: true
+        example: 'Ahmad Haddad'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      phone:
+        custom: []
+        name: phone
+        description: "Mobile number — the driver's login identifier."
+        required: true
+        example: '0944000001'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      password:
+        custom: []
+        name: password
+        description: 'At least 8 characters. Send `password_confirmation` with the same value where a new password is set. Must be at least 8 characters.'
+        required: true
+        example: password
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      full_name: 'Ahmad Haddad'
+      phone: '0944000001'
+      password: password
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/auth/verify-otp
+    metadata:
+      custom: []
+      groupName: 'Authentication — EV users'
+      groupDescription: 'Phone + password accounts for drivers. New phones are verified with a 6-digit OTP (One-Time Password). The SMS gateway is stubbed: codes are written to `storage/logs/laravel.log`.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Verify OTP'
+      description: 'Confirms the phone (first login) or completes a two-factor login. Returns the access token. Codes expire after 10 minutes.'
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      phone:
+        custom: []
+        name: phone
+        description: "Mobile number — the driver's login identifier. Must match an existing stored value."
+        required: true
+        example: '0944000001'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      otp_code:
+        custom: []
+        name: otp_code
+        description: 'The 6-digit code (in the demo build it is written to `storage/logs/laravel.log`). Must be 6 characters.'
+        required: true
+        example: '482913'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      phone: '0944000001'
+      otp_code: '482913'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/auth/resend-otp
+    metadata:
+      custom: []
+      groupName: 'Authentication — EV users'
+      groupDescription: 'Phone + password accounts for drivers. New phones are verified with a 6-digit OTP (One-Time Password). The SMS gateway is stubbed: codes are written to `storage/logs/laravel.log`.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Resend OTP'
+      description: 'Issues a new OTP; the previous one stops working.'
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      phone:
+        custom: []
+        name: phone
+        description: "Mobile number — the driver's login identifier. Must match an existing stored value."
+        required: true
+        example: '0944000001'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      phone: '0944000001'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/auth/login
+    metadata:
+      custom: []
+      groupName: 'Authentication — EV users'
+      groupDescription: 'Phone + password accounts for drivers. New phones are verified with a 6-digit OTP (One-Time Password). The SMS gateway is stubbed: codes are written to `storage/logs/laravel.log`.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: Login
+      description: 'Returns a token directly — or `requires_otp: true` (no token) when the phone is not verified yet or the driver enabled two-factor authentication. Then call `verify-otp`.'
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      phone:
+        custom: []
+        name: phone
+        description: "Mobile number — the driver's login identifier."
+        required: true
+        example: '0944000001'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      password:
+        custom: []
+        name: password
+        description: 'At least 8 characters. Send `password_confirmation` with the same value where a new password is set.'
+        required: true
+        example: password
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      phone: '0944000001'
+      password: password
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/auth/forgot-password
+    metadata:
+      custom: []
+      groupName: 'Authentication — EV users'
+      groupDescription: 'Phone + password accounts for drivers. New phones are verified with a 6-digit OTP (One-Time Password). The SMS gateway is stubbed: codes are written to `storage/logs/laravel.log`.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Forgot password'
+      description: 'Sends an OTP to the phone for resetting the password.'
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      phone:
+        custom: []
+        name: phone
+        description: "Mobile number — the driver's login identifier. Must match an existing stored value."
+        required: true
+        example: '0944000001'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      phone: '0944000001'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/auth/reset-password
+    metadata:
+      custom: []
+      groupName: 'Authentication — EV users'
+      groupDescription: 'Phone + password accounts for drivers. New phones are verified with a 6-digit OTP (One-Time Password). The SMS gateway is stubbed: codes are written to `storage/logs/laravel.log`.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Reset password'
+      description: 'Sets a new password using the OTP from `forgot-password`.'
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      phone:
+        custom: []
+        name: phone
+        description: "Mobile number — the driver's login identifier. Must match an existing stored value."
+        required: true
+        example: '0944000001'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      otp_code:
+        custom: []
+        name: otp_code
+        description: 'The 6-digit code (in the demo build it is written to `storage/logs/laravel.log`). Must be 6 characters.'
+        required: true
+        example: '482913'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      password:
+        custom: []
+        name: password
+        description: 'At least 8 characters. Send `password_confirmation` with the same value where a new password is set. Must be at least 8 characters.'
+        required: true
+        example: password
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      phone: '0944000001'
+      otp_code: '482913'
+      password: password
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/auth/logout
+    metadata:
+      custom: []
+      groupName: 'Authentication — EV users'
+      groupDescription: 'Phone + password accounts for drivers. New phones are verified with a 6-digit OTP (One-Time Password). The SMS gateway is stubbed: codes are written to `storage/logs/laravel.log`.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: Logout
+      description: 'Revokes the current token.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/auth/me
+    metadata:
+      custom: []
+      groupName: 'Authentication — EV users'
+      groupDescription: 'Phone + password accounts for drivers. New phones are verified with a 6-digit OTP (One-Time Password). The SMS gateway is stubbed: codes are written to `storage/logs/laravel.log`.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Current user'
+      description: 'The signed-in user.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"success":true,"message":"Current user.","data":{"user":{"id":4,"full_name":"Ahmad Haddad","phone":"0944000001","email":null,"email_verified_at":null,"phone_verified_at":"2026-10-07T17:38:00.000000Z","two_factor_enabled":false,"status":"active","station_id":null,"created_at":"2026-10-07T17:38:00.000000Z","updated_at":"2026-10-07T17:38:00.000000Z"}}}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null

@@ -1,0 +1,294 @@
+erDiagram
+    chargers {
+        bigint id PK
+        bigint station_id FK
+        bigint charging_type_id FK
+        bigint connector_id FK
+        varchar code UK
+        decimal power_kw
+        enum status "available|reserved|busy|charging_completed|maintenance|out_of_service"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    charging_sessions {
+        bigint id PK
+        bigint user_id FK
+        bigint vehicle_id FK
+        bigint station_id FK
+        bigint charger_id FK
+        bigint reservation_id FK "nullable"
+        datetime start_time "nullable"
+        datetime end_time "nullable"
+        timestamp departed_at "nullable"
+        timestamp overstay_notified_at "nullable"
+        decimal start_soc
+        decimal target_soc
+        decimal current_soc "nullable"
+        decimal energy_consumed_kwh
+        decimal charging_power_kw
+        decimal price_per_kwh
+        decimal total_cost
+        enum status "pending|active|completed|cancelled|failed"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    charging_types {
+        bigint id PK
+        varchar code UK
+        varchar name
+        enum current "AC|DC"
+        decimal power_kw
+    }
+    connector_vehicle {
+        bigint vehicle_id PK,FK
+        bigint connector_id PK,FK
+    }
+    connectors {
+        bigint id PK
+        varchar name UK
+        enum charging_current "AC|DC"
+        decimal max_power_kw
+        enum status "active|inactive"
+    }
+    device_tokens {
+        bigint id PK
+        bigint user_id FK
+        varchar token UK
+        enum platform "android|ios|web nullable"
+        timestamp last_used_at "nullable"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    favorites {
+        bigint id PK
+        bigint user_id FK
+        bigint station_id FK
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    model_has_permissions {
+        bigint permission_id PK,FK
+        varchar model_type PK
+        bigint model_id PK
+    }
+    model_has_roles {
+        bigint role_id PK,FK
+        varchar model_type PK
+        bigint model_id PK
+    }
+    payments {
+        bigint id PK
+        bigint user_id FK
+        bigint charging_session_id FK "nullable"
+        enum type "charging|wallet_deposit"
+        decimal amount
+        enum method "wallet|cash|stripe nullable"
+        enum status "pending|paid|failed|refunded"
+        varchar transaction_reference UK "nullable"
+        timestamp paid_at "nullable"
+        timestamp refunded_at "nullable"
+        varchar refund_reason "nullable"
+        varchar refund_reference "nullable"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    permissions {
+        bigint id PK
+        varchar name
+        varchar guard_name
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    personal_access_tokens {
+        bigint id PK
+        varchar tokenable_type
+        bigint tokenable_id
+        text name
+        varchar token UK
+        text abilities "nullable"
+        timestamp last_used_at "nullable"
+        timestamp expires_at "nullable"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    pricing {
+        bigint id PK
+        enum current UK "AC|DC"
+        decimal price_per_kwh
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    reservations {
+        bigint id PK
+        bigint user_id FK
+        bigint vehicle_id FK
+        bigint station_id FK
+        bigint charger_id FK
+        datetime start_time
+        datetime end_time
+        enum status "pending|confirmed|cancelled|expired|completed"
+        timestamp reminded_at "nullable"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    reviews {
+        bigint id PK
+        bigint user_id FK
+        bigint station_id FK
+        bigint charging_session_id FK,UK
+        tinyint rating
+        text comment "nullable"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    role_has_permissions {
+        bigint permission_id PK,FK
+        bigint role_id PK,FK
+    }
+    roles {
+        bigint id PK
+        varchar name
+        varchar guard_name
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    stations {
+        bigint id PK
+        varchar name
+        text description "nullable"
+        varchar address
+        varchar city
+        decimal latitude
+        decimal longitude
+        varchar working_hours "nullable"
+        longtext facilities "nullable"
+        varchar contact_info "nullable"
+        enum status "active|inactive|maintenance"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    support_tickets {
+        bigint id PK
+        bigint user_id FK
+        bigint assigned_to FK "nullable"
+        enum category "charger|payment|reservation|account|other"
+        varchar subject
+        text description
+        bigint station_id FK "nullable"
+        bigint charging_session_id FK "nullable"
+        enum status "open|in_progress|resolved|closed"
+        timestamp closed_at "nullable"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    ticket_replies {
+        bigint id PK
+        bigint support_ticket_id FK
+        bigint user_id FK
+        text message
+        boolean is_staff
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    user_notifications {
+        bigint id PK
+        bigint user_id FK
+        varchar type
+        varchar title
+        text body
+        longtext data "nullable"
+        timestamp read_at "nullable"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    users {
+        bigint id PK
+        varchar full_name
+        varchar phone UK "nullable"
+        varchar email UK "nullable"
+        timestamp email_verified_at "nullable"
+        timestamp phone_verified_at "nullable"
+        boolean two_factor_enabled
+        varchar otp_code "nullable"
+        timestamp otp_expires_at "nullable"
+        enum status "active|suspended|deleted"
+        bigint station_id FK "nullable"
+        varchar password
+        varchar remember_token "nullable"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    vehicles {
+        bigint id PK
+        bigint user_id FK
+        varchar manufacturer
+        varchar model
+        smallint year
+        decimal battery_capacity_kwh
+        decimal ac_max_power_kw
+        decimal dc_max_power_kw
+        boolean is_default
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    wallet_transactions {
+        bigint id PK
+        bigint wallet_id FK
+        enum type "deposit|charging_payment|refund|adjustment"
+        enum direction "credit|debit"
+        decimal amount
+        decimal balance_after
+        varchar reference "nullable"
+        varchar description "nullable"
+        bigint performed_by FK "nullable"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    wallets {
+        bigint id PK
+        bigint user_id FK,UK
+        decimal balance
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    charging_types ||--o{ chargers : "classifies"
+    connectors ||--o{ chargers : "fitted on"
+    stations ||--o{ chargers : "hosts"
+    chargers ||--o{ charging_sessions : "used in"
+    reservations |o--o{ charging_sessions : "starts"
+    stations ||--o{ charging_sessions : "at"
+    users ||--o{ charging_sessions : "charges"
+    vehicles ||--o{ charging_sessions : "charged in"
+    connectors ||--o{ connector_vehicle : "supported by"
+    vehicles ||--o{ connector_vehicle : "supports"
+    users ||--o{ device_tokens : "registers"
+    stations ||--o{ favorites : "in"
+    users ||--o{ favorites : "saves"
+    permissions ||--o{ model_has_permissions : "assigned"
+    roles ||--o{ model_has_roles : "assigned"
+    charging_sessions |o--o{ payments : "billed by"
+    users ||--o{ payments : "pays"
+    chargers ||--o{ reservations : "reserved in"
+    stations ||--o{ reservations : "at"
+    users ||--o{ reservations : "books"
+    vehicles ||--o{ reservations : "for"
+    charging_sessions ||--o{ reviews : "reviewed in"
+    stations ||--o{ reviews : "reviewed in"
+    users ||--o{ reviews : "writes"
+    permissions ||--o{ role_has_permissions : "granted by"
+    roles ||--o{ role_has_permissions : "grants"
+    users |o--o{ support_tickets : "opens"
+    charging_sessions |o--o{ support_tickets : "about"
+    stations |o--o{ support_tickets : "about"
+    users ||--o{ support_tickets : "opens"
+    support_tickets ||--o{ ticket_replies : "has"
+    users ||--o{ ticket_replies : "writes"
+    stations |o--o{ users : "staff of"
+    users ||--o{ user_notifications : "receives"
+    users ||--o{ vehicles : "owns"
+    users ||--o{ wallets : "has"
+    users |o--o{ wallet_transactions : "performed"
+    wallets ||--o{ wallet_transactions : "records"
+    users ||--o{ model_has_roles : "has roles"
+    users ||--o{ model_has_permissions : "direct permissions"
+    users ||--o{ personal_access_tokens : "API tokens"

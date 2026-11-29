@@ -1,0 +1,614 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/readex-pro';
+
+/* Dark mode follows the data-theme attribute set in index.html / ThemeProvider. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #f2f3ee;
+  --surface: #ffffff;
+  --surface-2: #eef0e9;
+  --surface-3: #e3e7dd;
+  --line: #e1e4db;
+  --line-strong: #c9cfc1;
+  --fg: #0c1310;
+  --muted: #535e57;
+  --faint: #626c65;
+  --primary: #0c1310;
+  --primary-fg: #f6f8f3;
+  --volt: #5e9a0a;
+  --volt-strong: #3f6a06;
+  --volt-soft: #e7f7c4;
+  --surge: #0891b2;
+  --surge-soft: #d7f3fa;
+  --ok: #047857;
+  --ok-soft: #d1fae5;
+  --warn: #92400e;
+  --warn-soft: #fdefc3;
+  --bad: #be123c;
+  --bad-soft: #ffe4e6;
+  --info: #0369a1;
+  --info-soft: #dff0fc;
+  --track: color-mix(in oklab, var(--fg) 9%, transparent);
+  --shadow: 0 1px 2px rgb(12 19 16 / 0.04), 0 10px 30px -14px rgb(12 19 16 / 0.16);
+  --glow: 0 0 0 1px rgb(94 154 10 / 0.25), 0 12px 40px -12px rgb(94 154 10 / 0.35);
+}
+
+:root[data-theme='dark'],
+[data-theme='dark'] {
+  --bg: #060908;
+  --surface: #0d1210;
+  --surface-2: #131a16;
+  --surface-3: #1a221e;
+  --line: #1d2622;
+  --line-strong: #2b3631;
+  --fg: #e8eee8;
+  --muted: #9aa69e;
+  --faint: #7d8a82;
+  --primary: #c5f24c;
+  --primary-fg: #0a0f0c;
+  --volt: #c5f24c;
+  --volt-strong: #d8fb7a;
+  --volt-soft: rgb(197 242 76 / 0.12);
+  --surge: #5ee6ff;
+  --surge-soft: rgb(94 230 255 / 0.12);
+  --ok: #34d399;
+  --ok-soft: rgb(52 211 153 / 0.13);
+  --warn: #fbbf24;
+  --warn-soft: rgb(251 191 36 / 0.13);
+  --bad: #fb7185;
+  --bad-soft: rgb(251 113 133 / 0.13);
+  --info: #38bdf8;
+  --info-soft: rgb(56 189 248 / 0.13);
+  --track: color-mix(in oklab, var(--fg) 10%, transparent);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -18px rgb(0 0 0 / 0.8);
+  --glow: 0 0 0 1px rgb(197 242 76 / 0.28), 0 14px 44px -12px rgb(197 242 76 / 0.35);
+}
+
+@theme inline {
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Manrope Variable', ui-sans-serif, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-volt: var(--volt);
+  --color-volt-strong: var(--volt-strong);
+  --color-volt-soft: var(--volt-soft);
+  --color-surge: var(--surge);
+  --color-surge-soft: var(--surge-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --shadow-card: var(--shadow);
+  --shadow-glow: var(--glow);
+}
+
+/* ---------- Base ---------- */
+html {
+  color-scheme: light;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'ss01', 'cv11';
+}
+
+/* ---------- Arabic ---------- */
+/* Readex Pro carries both Arabic and Latin glyphs, so mixed text (e.g. "DC-150-CCS") stays consistent. */
+html[lang='ar'] body,
+html[lang='ar'] .font-sans {
+  font-family: 'Readex Pro Variable', 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+}
+html[lang='ar'] .font-display {
+  font-family: 'Readex Pro Variable', 'Space Grotesk Variable', ui-sans-serif, sans-serif;
+}
+/* Arabic letters join — letter-spacing tears the words apart, so turn it off everywhere. */
+html[lang='ar'] * {
+  letter-spacing: normal !important;
+}
+/* Arabic reads better with a little more line height. */
+html[lang='ar'] body {
+  line-height: 1.6;
+}
+
+/* Film-grain texture over the whole app — gives flat surfaces some material. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html[data-theme='dark'] body::after {
+  opacity: 0.05;
+}
+
+/* Default keyboard focus ring. In the base layer so component utilities
+   (e.g. inputs whose wrapper shows the ring, outline-none) can override it. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--volt);
+    outline-offset: 2px;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+/* ---------- Effects ---------- */
+
+/* ---------- Photo heroes (page headers, Overview, login) ----------
+   The same markup in both themes: a night photo in dark mode, its daylight twin in
+   light mode, both shown without any tint. Tuned here, not per page. */
+:root {
+  --hero-base: #ffffff;
+  --hero-border: var(--line);
+  --hero-shadow: 0 1px 2px rgb(12 19 16 / 0.05), 0 34px 70px -42px rgb(46 84 8 / 0.55);
+  --hero-chip: rgb(255 255 255 / 0.72);
+  --hero-chip-hover: rgb(255 255 255 / 0.9);
+  --hero-chip-border: rgb(255 255 255 / 0.9);
+  --hero-chip-shadow: none;
+}
+:root[data-theme='dark'],
+[data-theme='dark'] {
+  --hero-base: #050807;
+  --hero-border: rgb(255 255 255 / 0.1);
+  --hero-shadow: 0 30px 80px -40px rgb(0 0 0 / 0.9);
+  --hero-chip: rgb(255 255 255 / 0.07);
+  --hero-chip-hover: rgb(255 255 255 / 0.12);
+  --hero-chip-border: rgb(255 255 255 / 0.1);
+  --hero-chip-shadow: none;
+}
+.hero-surface {
+  background-color: var(--hero-base);
+  border: 1px solid var(--hero-border);
+  box-shadow: var(--hero-shadow);
+}
+/* Dark fade over a banner photo, deepest behind the text (start side) and clear on the far side. */
+.hero-scrim {
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgb(5 8 7 / 0.55), transparent 55%),
+    linear-gradient(to right, rgb(5 8 7 / 0.92), rgb(5 8 7 / 0.72) 45%, rgb(5 8 7 / 0.2) 80%, rgb(5 8 7 / 0.05));
+}
+[dir='rtl'] .hero-scrim {
+  background:
+    linear-gradient(to top, rgb(5 8 7 / 0.55), transparent 55%),
+    linear-gradient(to left, rgb(5 8 7 / 0.92), rgb(5 8 7 / 0.72) 45%, rgb(5 8 7 / 0.2) 80%, rgb(5 8 7 / 0.05));
+}
+/* Text over a banner photo: a soft shadow in the opposite tone keeps it readable. */
+.hero-text {
+  text-shadow:
+    0 0 2px rgb(255 255 255 / 0.9),
+    0 0 10px rgb(255 255 255 / 0.85),
+    0 0 24px rgb(255 255 255 / 0.6);
+}
+[data-theme='dark'].hero-text,
+[data-theme='dark'] .hero-text {
+  text-shadow:
+    0 0 2px rgb(0 0 0 / 0.8),
+    0 0 10px rgb(0 0 0 / 0.6),
+    0 0 24px rgb(0 0 0 / 0.45);
+}
+/* Chips carry their own glass; gradient text would show the shadow through its letters. */
+.hero-text .hero-chip,
+.hero-text .text-energy {
+  text-shadow: none;
+}
+.hero-chip {
+  text-shadow: none;
+}
+.hero-chip {
+  background: var(--hero-chip);
+  border: 1px solid var(--hero-chip-border);
+  box-shadow: var(--hero-chip-shadow);
+  transition: background-color 0.25s ease;
+}
+.hero-chip:hover {
+  background: var(--hero-chip-hover);
+}
+
+/* Grid texture used behind hero areas */
+.grid-texture {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--fg) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--fg) 6%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Cursor spotlight: the element sets --mx/--my on pointer move (see useSpotlight). */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before,
+.spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+/* soft light pool under the cursor */
+.spotlight::before {
+  z-index: -1;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--volt) 9%, transparent), transparent 65%);
+}
+/* border that lights up where the cursor is */
+.spotlight::after {
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--volt) 75%, transparent), transparent 70%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+.spotlight:hover::before,
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* A beam of light that runs around a rounded border (login card). */
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.beam-border {
+  position: relative;
+  isolation: isolate;
+}
+.beam-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    transparent 250deg,
+    color-mix(in oklab, var(--surge) 80%, transparent) 300deg,
+    var(--volt) 340deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: beam-spin 5s linear infinite;
+}
+@keyframes beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+/* Lime → cyan "current" gradient text with a slow sheen. */
+.text-energy {
+  background: linear-gradient(100deg, var(--volt) 0%, var(--volt) 35%, var(--surge) 60%, var(--volt) 85%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: energy-sheen 6s ease-in-out infinite;
+}
+@keyframes energy-sheen {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Light sweep across primary buttons on hover. */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
+  pointer-events: none;
+}
+.shine:hover::after {
+  transition: transform 0.75s ease;
+  transform: translateX(120%) skewX(-20deg);
+}
+
+/* Slowly drifting aurora behind the app content. */
+.aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora::before,
+.aurora::after {
+  content: '';
+  position: absolute;
+  width: 55vw;
+  height: 55vw;
+  max-width: 900px;
+  max-height: 900px;
+  border-radius: 9999px;
+  filter: blur(110px);
+}
+.aurora::before {
+  top: -38vw;
+  left: 5%;
+  background: color-mix(in oklab, var(--volt) 20%, transparent);
+  animation: aurora-a 22s ease-in-out infinite alternate;
+}
+.aurora::after {
+  top: -34vw;
+  right: -10%;
+  background: color-mix(in oklab, var(--surge) 16%, transparent);
+  animation: aurora-b 26s ease-in-out infinite alternate;
+}
+html:not([data-theme='dark']) .aurora::before,
+html:not([data-theme='dark']) .aurora::after {
+  opacity: 0.55;
+}
+@keyframes aurora-a {
+  to {
+    transform: translate(18vw, 6vw) scale(1.15);
+  }
+}
+@keyframes aurora-b {
+  to {
+    transform: translate(-16vw, 8vw) scale(0.9);
+  }
+}
+
+/* Fade the ends of a scroll area so overflow is visible (sidebar). */
+.scroll-fade {
+  mask-image: linear-gradient(to bottom, transparent 0, #000 16px, #000 calc(100% - 28px), transparent 100%);
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Map (Leaflet) ---------- */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--surface-2);
+  outline: none;
+}
+.leaflet-container a {
+  color: var(--muted);
+}
+.leaflet-control-attribution {
+  background: color-mix(in oklab, var(--surface) 80%, transparent) !important;
+  color: var(--muted) !important;
+  font-size: 10px !important;
+  border-radius: 8px 0 0 0;
+  backdrop-filter: blur(6px);
+}
+.leaflet-control-zoom {
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: var(--shadow) !important;
+}
+.leaflet-control-zoom a {
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+  border-color: var(--line) !important;
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 34px !important;
+}
+.leaflet-control-zoom a:hover {
+  background: var(--surface-2) !important;
+}
+/* OpenStreetMap tiles tinted to match the theme (they only exist in one style). */
+.map-themed .leaflet-tile-pane {
+  filter: saturate(0.55) contrast(0.95) brightness(1.02);
+}
+html[data-theme='dark'] .map-themed .leaflet-tile-pane,
+[data-theme='dark'] .map-themed .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.88) saturate(0.35);
+}
+
+/* Station pin: a glass pill with a pointer; pulses while chargers are free. */
+.station-pin {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 6px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.station-pin__body {
+  --pin: var(--volt);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 6px 7px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--surface) 92%, transparent);
+  border: 1.5px solid var(--pin);
+  color: var(--fg);
+  font: 700 12px/1 var(--font-display);
+  white-space: nowrap;
+  box-shadow:
+    0 8px 24px -8px color-mix(in oklab, var(--pin) 70%, transparent),
+    0 2px 6px rgb(0 0 0 / 0.25);
+  backdrop-filter: blur(6px);
+}
+.station-pin__icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--pin);
+  color: #0a0f0c;
+}
+.station-pin__tip {
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  transform: rotate(45deg);
+  background: color-mix(in oklab, var(--surface) 92%, transparent);
+  border-right: 1.5px solid var(--pin);
+  border-bottom: 1.5px solid var(--pin);
+}
+.station-pin__pulse {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 999px;
+  background: var(--pin);
+  opacity: 0;
+  animation: pin-pulse 2.2s ease-out infinite;
+}
+.station-pin.is-busy .station-pin__body,
+.station-pin.is-busy .station-pin__tip {
+  --pin: var(--warn);
+}
+.station-pin.is-busy .station-pin__pulse,
+.station-pin.is-off .station-pin__pulse {
+  display: none;
+}
+.station-pin.is-off .station-pin__body,
+.station-pin.is-off .station-pin__tip {
+  --pin: var(--faint);
+}
+.station-pin.is-busy .station-pin__icon,
+.station-pin.is-off .station-pin__icon {
+  color: var(--surface);
+}
+.station-pin:hover,
+.station-pin.is-selected {
+  transform: translate(-50%, calc(-100% - 6px)) scale(1.15);
+  z-index: 1000;
+}
+.station-pin.is-selected .station-pin__body {
+  background: var(--pin);
+  color: #0a0f0c;
+}
+.station-pin.is-selected .station-pin__icon {
+  background: #0a0f0c;
+  color: var(--pin);
+}
+.leaflet-marker-icon:focus-visible .station-pin__body {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+@keyframes pin-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* ---------- Print (Reports → Print / Save as PDF) ---------- */
+@media print {
+  :root,
+  :root[data-theme='dark'],
+  [data-theme='dark'] {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f3f4ef;
+    --surface-3: #e4e7de;
+    --line: #dfe3d9;
+    --line-strong: #c9cfc1;
+    --fg: #0c1310;
+    --muted: #4f5a53;
+    --faint: #626c65;
+    --volt: #5e9a0a;
+    --volt-strong: #3f6a06;
+    --surge: #0891b2;
+    --shadow: none;
+  }
+  body::after,
+  .aurora,
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* Charts keep a left-to-right time axis in both languages (text anchors follow `direction`). */
+.recharts-wrapper,
+.recharts-wrapper * {
+  direction: ltr;
+}

@@ -1,0 +1,312 @@
+name: 'Payments & wallet'
+description: 'Every completed session gets a payment record (`pending`). Drivers pay it by wallet, cash (confirmed by staff) or card (Stripe). Wallet top-ups go through Stripe and are credited only by the verified webhook.'
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/wallet
+    metadata:
+      custom: []
+      groupName: 'Payments & wallet'
+      groupDescription: 'Every completed session gets a payment record (`pending`). Drivers pay it by wallet, cash (confirmed by staff) or card (Stripe). Wallet top-ups go through Stripe and are credited only by the verified webhook.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Wallet balance'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 500
+        content: |-
+          {
+              "message": "Server Error"
+          }
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/wallet/transactions
+    metadata:
+      custom: []
+      groupName: 'Payments & wallet'
+      groupDescription: 'Every completed session gets a payment record (`pending`). Drivers pay it by wallet, cash (confirmed by staff) or card (Stripe). Wallet top-ups go through Stripe and are credited only by the verified webhook.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Wallet transactions'
+      description: 'Deposits, charging payments, refunds and adjustments with the balance after each. Paginated.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 500
+        content: |-
+          {
+              "message": "Server Error"
+          }
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/wallet/deposit
+    metadata:
+      custom: []
+      groupName: 'Payments & wallet'
+      groupDescription: 'Every completed session gets a payment record (`pending`). Drivers pay it by wallet, cash (confirmed by staff) or card (Stripe). Wallet top-ups go through Stripe and are credited only by the verified webhook.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Top up wallet'
+      description: "Creates a Stripe PaymentIntent. The balance is credited only when Stripe's signed `payment_intent.succeeded` webhook arrives."
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      amount:
+        custom: []
+        name: amount
+        description: 'Top-up amount in USD (card minimum $0.50). Must be at least 1. Must not be greater than 1000.'
+        required: true
+        example: 50
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      amount: 50
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/payments
+    metadata:
+      custom: []
+      groupName: 'Payments & wallet'
+      groupDescription: 'Every completed session gets a payment record (`pending`). Drivers pay it by wallet, cash (confirmed by staff) or card (Stripe). Wallet top-ups go through Stripe and are credited only by the verified webhook.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Payment history'
+      description: 'Paginated; filter by `status`.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 500
+        content: |-
+          {
+              "message": "Server Error"
+          }
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/payments
+    metadata:
+      custom: []
+      groupName: 'Payments & wallet'
+      groupDescription: 'Every completed session gets a payment record (`pending`). Drivers pay it by wallet, cash (confirmed by staff) or card (Stripe). Wallet top-ups go through Stripe and are credited only by the verified webhook.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Pay for a session'
+      description: '`wallet` pays immediately; `cash` stays pending until staff confirm it; `stripe` returns a `client_secret` to confirm on the client — the webhook marks it paid.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      charging_session_id:
+        custom: []
+        name: charging_session_id
+        description: 'A completed charging session of yours. Must match an existing stored value.'
+        required: true
+        example: 396
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      method:
+        custom: []
+        name: method
+        description: 'wallet, cash or stripe.'
+        required: true
+        example: wallet
+        type: string
+        enumValues:
+          - wallet
+          - cash
+          - stripe
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      charging_session_id: 396
+      method: wallet
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/payments/{id}'
+    metadata:
+      custom: []
+      groupName: 'Payments & wallet'
+      groupDescription: 'Every completed session gets a payment record (`pending`). Drivers pay it by wallet, cash (confirmed by staff) or card (Stripe). Wallet top-ups go through Stripe and are credited only by the verified webhook.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Payment details'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      id:
+        custom: []
+        name: id
+        description: 'The ID of the payment.'
+        required: true
+        example: 400
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      id: 400
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 500
+        content: |-
+          {
+              "message": "Server Error"
+          }
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null

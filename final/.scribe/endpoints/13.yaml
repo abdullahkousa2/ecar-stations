@@ -1,0 +1,262 @@
+name: 'Support tickets'
+description: 'Drivers open tickets and exchange replies with support staff.'
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/tickets
+    metadata:
+      custom: []
+      groupName: 'Support tickets'
+      groupDescription: 'Drivers open tickets and exchange replies with support staff.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'My tickets'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"success":true,"message":"Tickets.","data":{"tickets":{"current_page":1,"data":[{"id":1,"user_id":4,"assigned_to":null,"category":"charger","subject":"Charger stopped mid-session","description":"The charger stopped at 60% and I had to start a new session.","station_id":1,"charging_session_id":41,"status":"open","closed_at":null,"created_at":"2026-10-08T14:54:21.000000Z","updated_at":"2026-10-08T14:54:21.000000Z","replies_count":0}],"first_page_url":"http:\/\/localhost:8000\/api\/v1\/tickets?page=1","from":1,"last_page":1,"last_page_url":"http:\/\/localhost:8000\/api\/v1\/tickets?page=1","links":[{"url":null,"label":"&laquo; Previous","page":null,"active":false},{"url":"http:\/\/localhost:8000\/api\/v1\/tickets?page=1","label":"1","page":1,"active":true},{"url":null,"label":"Next &raquo;","page":null,"active":false}],"next_page_url":null,"path":"http:\/\/localhost:8000\/api\/v1\/tickets","per_page":15,"prev_page_url":null,"to":1,"total":1}}}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/tickets
+    metadata:
+      custom: []
+      groupName: 'Support tickets'
+      groupDescription: 'Drivers open tickets and exchange replies with support staff.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Open ticket'
+      description: 'Categories: charger, payment, reservation, account, other. Optionally linked to a station.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      category:
+        custom: []
+        name: category
+        description: 'charger, payment, reservation, account or other.'
+        required: true
+        example: charger
+        type: string
+        enumValues:
+          - charger
+          - payment
+          - reservation
+          - account
+          - other
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      subject:
+        custom: []
+        name: subject
+        description: 'Short summary. Must not be greater than 255 characters.'
+        required: true
+        example: 'Charger stopped early'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      description:
+        custom: []
+        name: description
+        description: 'Must not be greater than 5000 characters.'
+        required: true
+        example: 'Et animi quos velit et fugiat.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      station_id:
+        custom: []
+        name: station_id
+        description: 'Related station (optional). Must match an existing stored value.'
+        required: false
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      charging_session_id:
+        custom: []
+        name: charging_session_id
+        description: 'Related charging session (optional). Must match an existing stored value.'
+        required: false
+        example: 396
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      category: charger
+      subject: 'Charger stopped early'
+      description: 'Et animi quos velit et fugiat.'
+      station_id: 1
+      charging_session_id: 396
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/tickets/{ticket_id}'
+    metadata:
+      custom: []
+      groupName: 'Support tickets'
+      groupDescription: 'Drivers open tickets and exchange replies with support staff.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Ticket details'
+      description: 'With the conversation.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      ticket_id:
+        custom: []
+        name: ticket_id
+        description: 'The ID of the ticket.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      ticket_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"success":true,"message":"Ticket.","data":{"ticket":{"id":1,"user_id":4,"assigned_to":null,"category":"charger","subject":"Charger stopped mid-session","description":"The charger stopped at 60% and I had to start a new session.","station_id":1,"charging_session_id":41,"status":"open","closed_at":null,"created_at":"2026-10-08T14:54:21.000000Z","updated_at":"2026-10-08T14:54:21.000000Z","station":{"id":1,"name":"Damascus Downtown Hub","maps_url":null},"replies":[]}}}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/v1/tickets/{ticket_id}/reply'
+    metadata:
+      custom: []
+      groupName: 'Support tickets'
+      groupDescription: 'Drivers open tickets and exchange replies with support staff.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Reply to ticket'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      ticket_id:
+        custom: []
+        name: ticket_id
+        description: 'The ID of the ticket.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      ticket_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      message:
+        custom: []
+        name: message
+        description: 'Message text. Must not be greater than 5000 characters.'
+        required: true
+        example: 'The charger stopped at 45% and would not restart.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      message: 'The charger stopped at 45% and would not restart.'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null

@@ -1,0 +1,91 @@
+erDiagram
+    users {
+        bigint id PK
+        varchar full_name
+        varchar phone UK "nullable"
+        varchar email UK "nullable"
+        timestamp email_verified_at "nullable"
+        timestamp phone_verified_at "nullable"
+        boolean two_factor_enabled
+        varchar otp_code "nullable"
+        timestamp otp_expires_at "nullable"
+        enum status "active|suspended|deleted"
+        bigint station_id FK "nullable"
+        varchar password
+        varchar remember_token "nullable"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    roles {
+        bigint id PK
+        varchar name
+        varchar guard_name
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    permissions {
+        bigint id PK
+        varchar name
+        varchar guard_name
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    model_has_roles {
+        bigint role_id PK,FK
+        varchar model_type PK
+        bigint model_id PK
+    }
+    model_has_permissions {
+        bigint permission_id PK,FK
+        varchar model_type PK
+        bigint model_id PK
+    }
+    role_has_permissions {
+        bigint permission_id PK,FK
+        bigint role_id PK,FK
+    }
+    personal_access_tokens {
+        bigint id PK
+        varchar tokenable_type
+        bigint tokenable_id
+        text name
+        varchar token UK
+        text abilities "nullable"
+        timestamp last_used_at "nullable"
+        timestamp expires_at "nullable"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    device_tokens {
+        bigint id PK
+        bigint user_id FK
+        varchar token UK
+        enum platform "android|ios|web nullable"
+        timestamp last_used_at "nullable"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    user_notifications {
+        bigint id PK
+        bigint user_id FK
+        varchar type
+        varchar title
+        text body
+        longtext data "nullable"
+        timestamp read_at "nullable"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    stations {
+        bigint id PK
+    }
+    users ||--o{ device_tokens : "registers"
+    permissions ||--o{ model_has_permissions : "assigned"
+    roles ||--o{ model_has_roles : "assigned"
+    permissions ||--o{ role_has_permissions : "granted by"
+    roles ||--o{ role_has_permissions : "grants"
+    stations |o--o{ users : "staff of"
+    users ||--o{ user_notifications : "receives"
+    users ||--o{ model_has_roles : "has roles"
+    users ||--o{ model_has_permissions : "direct permissions"
+    users ||--o{ personal_access_tokens : "API tokens"

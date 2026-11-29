@@ -1,0 +1,26 @@
+# This folder holds several course projects. Only ECar Stations goes into this repository:
+# the Laravel API (final/) and the React dashboard (dashboard/). Everything else is ignored.
+/*
+!/.gitignore
+!/README.md
+!/screenshots/
+!/final/
+!/dashboard/
+
+# Course hand-outs (requirements written by the supervisor) stay private.
+/final/SRS - ECar Stations.*
+/final/Final For Users And Role Permissions.*
+/final/بيانات_ومتطلبات_محاكاة_شحن_السيارات_الكهربائية.*
+
+# Early push-notification test page (has the Firebase web config inline; the dashboard replaces it).
+/final/public/fcm-test.html
+/final/public/firebase-messaging-sw.js
+
+# Local AI-assistant bootstrap notes from the Laravel skeleton.
+/final/AGENTS.md
+/final/CLAUDE.md
+
+# Build output and editor files
+/dashboard/dist/
+.vscode/
+.idea/

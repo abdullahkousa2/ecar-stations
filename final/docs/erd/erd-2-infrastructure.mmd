@@ -1,0 +1,75 @@
+erDiagram
+    stations {
+        bigint id PK
+        varchar name
+        text description "nullable"
+        varchar address
+        varchar city
+        decimal latitude
+        decimal longitude
+        varchar working_hours "nullable"
+        longtext facilities "nullable"
+        varchar contact_info "nullable"
+        enum status "active|inactive|maintenance"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    chargers {
+        bigint id PK
+        bigint station_id FK
+        bigint charging_type_id FK
+        bigint connector_id FK
+        varchar code UK
+        decimal power_kw
+        enum status "available|reserved|busy|charging_completed|maintenance|out_of_service"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    charging_types {
+        bigint id PK
+        varchar code UK
+        varchar name
+        enum current "AC|DC"
+        decimal power_kw
+    }
+    connectors {
+        bigint id PK
+        varchar name UK
+        enum charging_current "AC|DC"
+        decimal max_power_kw
+        enum status "active|inactive"
+    }
+    connector_vehicle {
+        bigint vehicle_id PK,FK
+        bigint connector_id PK,FK
+    }
+    vehicles {
+        bigint id PK
+        bigint user_id FK
+        varchar manufacturer
+        varchar model
+        smallint year
+        decimal battery_capacity_kwh
+        decimal ac_max_power_kw
+        decimal dc_max_power_kw
+        boolean is_default
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    pricing {
+        bigint id PK
+        enum current UK "AC|DC"
+        decimal price_per_kwh
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    users {
+        bigint id PK
+    }
+    charging_types ||--o{ chargers : "classifies"
+    connectors ||--o{ chargers : "fitted on"
+    stations ||--o{ chargers : "hosts"
+    connectors ||--o{ connector_vehicle : "supported by"
+    vehicles ||--o{ connector_vehicle : "supports"
+    stations |o--o{ users : "staff of"
+    users ||--o{ vehicles : "owns"

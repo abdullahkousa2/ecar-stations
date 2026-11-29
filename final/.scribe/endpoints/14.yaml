@@ -1,0 +1,259 @@
+name: 'Reviews & favorites'
+description: 'Ratings (1–5) after a completed session, and a list of favourite stations.'
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/reviews
+    metadata:
+      custom: []
+      groupName: 'Reviews & favorites'
+      groupDescription: 'Ratings (1–5) after a completed session, and a list of favourite stations.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Review a station'
+      description: 'Pass the `charging_session_id` of your completed session; one review per session.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      charging_session_id:
+        custom: []
+        name: charging_session_id
+        description: 'A completed charging session of yours. Must match an existing stored value.'
+        required: true
+        example: 396
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      rating:
+        custom: []
+        name: rating
+        description: '1 to 5 stars. Must be between 1 and 5.'
+        required: true
+        example: 5
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      comment:
+        custom: []
+        name: comment
+        description: 'Optional review text. Must not be greater than 1000 characters.'
+        required: false
+        example: 'Fast chargers and clean parking.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      charging_session_id: 396
+      rating: 5
+      comment: 'Fast chargers and clean parking.'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/v1/reviews/{review_id}'
+    metadata:
+      custom: []
+      groupName: 'Reviews & favorites'
+      groupDescription: 'Ratings (1–5) after a completed session, and a list of favourite stations.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Delete own review'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      review_id:
+        custom: []
+        name: review_id
+        description: 'The ID of the review.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      review_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/favorites
+    metadata:
+      custom: []
+      groupName: 'Reviews & favorites'
+      groupDescription: 'Ratings (1–5) after a completed session, and a list of favourite stations.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Favourite stations'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"success":true,"message":"Favorite stations.","data":{"stations":[{"id":1,"name":"Damascus Downtown Hub","description":"Central station serving downtown offices and residents.","address":"Shukri Al-Quwatli Street","city":"Damascus","latitude":"33.5138000","longitude":"36.2765000","working_hours":"24\/7","facilities":["Parking","WiFi","Restroom","Cafe"],"contact_info":"+963900000001","status":"active","created_at":"2026-10-23T23:54:05.000000Z","updated_at":"2026-10-23T23:54:05.000000Z","available_chargers_count":3,"reviews_avg_rating":"4.2333","maps_url":"https:\/\/www.google.com\/maps\/search\/?api=1&query=33.5138000,36.2765000","pivot":{"user_id":4,"station_id":1,"created_at":"2026-10-23T23:54:21.000000Z","updated_at":"2026-10-23T23:54:21.000000Z"}}]}}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/v1/favorites/{station_id}'
+    metadata:
+      custom: []
+      groupName: 'Reviews & favorites'
+      groupDescription: 'Ratings (1–5) after a completed session, and a list of favourite stations.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Add to favourites'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      station_id:
+        custom: []
+        name: station_id
+        description: 'The ID of the station.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      station_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/v1/favorites/{station_id}'
+    metadata:
+      custom: []
+      groupName: 'Reviews & favorites'
+      groupDescription: 'Ratings (1–5) after a completed session, and a list of favourite stations.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Remove from favourites'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      station_id:
+        custom: []
+        name: station_id
+        description: 'The ID of the station.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      station_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null

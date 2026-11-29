@@ -1,0 +1,64 @@
+erDiagram
+    users {
+        bigint id PK
+    }
+    stations {
+        bigint id PK
+    }
+    charging_sessions {
+        bigint id PK
+    }
+    reviews {
+        bigint id PK
+        bigint user_id FK
+        bigint station_id FK
+        bigint charging_session_id FK,UK
+        tinyint rating
+        text comment "nullable"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    favorites {
+        bigint id PK
+        bigint user_id FK
+        bigint station_id FK
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    support_tickets {
+        bigint id PK
+        bigint user_id FK
+        bigint assigned_to FK "nullable"
+        enum category "charger|payment|reservation|account|other"
+        varchar subject
+        text description
+        bigint station_id FK "nullable"
+        bigint charging_session_id FK "nullable"
+        enum status "open|in_progress|resolved|closed"
+        timestamp closed_at "nullable"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    ticket_replies {
+        bigint id PK
+        bigint support_ticket_id FK
+        bigint user_id FK
+        text message
+        boolean is_staff
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    stations ||--o{ charging_sessions : "at"
+    users ||--o{ charging_sessions : "charges"
+    stations ||--o{ favorites : "in"
+    users ||--o{ favorites : "saves"
+    charging_sessions ||--o{ reviews : "reviewed in"
+    stations ||--o{ reviews : "reviewed in"
+    users ||--o{ reviews : "writes"
+    users |o--o{ support_tickets : "opens"
+    charging_sessions |o--o{ support_tickets : "about"
+    stations |o--o{ support_tickets : "about"
+    users ||--o{ support_tickets : "opens"
+    support_tickets ||--o{ ticket_replies : "has"
+    users ||--o{ ticket_replies : "writes"
+    stations |o--o{ users : "staff of"

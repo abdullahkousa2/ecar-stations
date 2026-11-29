@@ -1,0 +1,1436 @@
+name: 'Admin — Stations, chargers & pricing'
+description: 'Charging infrastructure. Staff tied to a station (`station_id`) only see and manage their own station.'
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/admin/stations
+    metadata:
+      custom: []
+      groupName: 'Admin — Stations, chargers & pricing'
+      groupDescription: 'Charging infrastructure. Staff tied to a station (`station_id`) only see and manage their own station.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'List stations'
+      description: '**Requires permission:** `stations.view`'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      search:
+        custom: []
+        name: search
+        description: 'Part of the station name.'
+        required: false
+        example: Mezzeh
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      status:
+        custom: []
+        name: status
+        description: 'active, maintenance or inactive.'
+        required: false
+        example: active
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanQueryParameters:
+      search: Mezzeh
+      status: active
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"success":true,"message":"Stations.","data":{"stations":{"current_page":1,"data":[{"id":2,"name":"Mezzeh Charging Station","description":"Fast charging stop serving the Mezzeh district.","address":"Mezzeh Autostrade","city":"Damascus","latitude":"33.5020000","longitude":"36.2565000","working_hours":"06:00-23:00","facilities":["Parking","Restroom"],"contact_info":"+963900000002","status":"active","created_at":"2026-10-23T23:54:05.000000Z","updated_at":"2026-10-23T23:54:05.000000Z","chargers_count":4,"available_chargers_count":3,"maps_url":"https:\/\/www.google.com\/maps\/search\/?api=1&query=33.5020000,36.2565000"}],"first_page_url":"http:\/\/localhost:8000\/api\/v1\/admin\/stations?search=Mezzeh&status=active&page=1","from":1,"last_page":1,"last_page_url":"http:\/\/localhost:8000\/api\/v1\/admin\/stations?search=Mezzeh&status=active&page=1","links":[{"url":null,"label":"&laquo; Previous","page":null,"active":false},{"url":"http:\/\/localhost:8000\/api\/v1\/admin\/stations?search=Mezzeh&status=active&page=1","label":"1","page":1,"active":true},{"url":null,"label":"Next &raquo;","page":null,"active":false}],"next_page_url":null,"path":"http:\/\/localhost:8000\/api\/v1\/admin\/stations","per_page":15,"prev_page_url":null,"to":1,"total":1}}}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/admin/stations
+    metadata:
+      custom: []
+      groupName: 'Admin — Stations, chargers & pricing'
+      groupDescription: 'Charging infrastructure. Staff tied to a station (`station_id`) only see and manage their own station.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Create station'
+      description: '**Requires permission:** `stations.create`'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'Station name. Must not be greater than 255 characters.'
+        required: true
+        example: 'Mezzeh Charging Station'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      description:
+        custom: []
+        name: description
+        description: 'Short description.'
+        required: false
+        example: 'Six chargers next to the Mezzeh highway exit.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      address:
+        custom: []
+        name: address
+        description: 'Street address. Must not be greater than 255 characters.'
+        required: true
+        example: 'Baramkeh, Al-Thawra Street'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      city:
+        custom: []
+        name: city
+        description: 'City. Must not be greater than 100 characters.'
+        required: true
+        example: Damascus
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      latitude:
+        custom: []
+        name: latitude
+        description: 'Latitude for the map. Must be between -90 and 90.'
+        required: true
+        example: 33.5138
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      longitude:
+        custom: []
+        name: longitude
+        description: 'Longitude for the map. Must be between -180 and 180.'
+        required: true
+        example: 36.2765
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      working_hours:
+        custom: []
+        name: working_hours
+        description: 'Opening hours. Must not be greater than 255 characters.'
+        required: false
+        example: 24/7
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      facilities:
+        custom: []
+        name: facilities
+        description: 'Amenities on site. Must not be greater than 100 characters.'
+        required: false
+        example:
+          - parking
+          - cafe
+          - wifi
+        type: 'string[]'
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      contact_info:
+        custom: []
+        name: contact_info
+        description: 'Phone or email of the station. Must not be greater than 255 characters.'
+        required: false
+        example: '+963 11 000 0000'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      status:
+        custom: []
+        name: status
+        description: 'active, maintenance or inactive.'
+        required: false
+        example: active
+        type: string
+        enumValues:
+          - active
+          - inactive
+          - maintenance
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      name: 'Mezzeh Charging Station'
+      description: 'Six chargers next to the Mezzeh highway exit.'
+      address: 'Baramkeh, Al-Thawra Street'
+      city: Damascus
+      latitude: 33.5138
+      longitude: 36.2765
+      working_hours: 24/7
+      facilities:
+        - parking
+        - cafe
+        - wifi
+      contact_info: '+963 11 000 0000'
+      status: active
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/admin/stations/{station_id}'
+    metadata:
+      custom: []
+      groupName: 'Admin — Stations, chargers & pricing'
+      groupDescription: 'Charging infrastructure. Staff tied to a station (`station_id`) only see and manage their own station.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Station details'
+      description: |-
+        With its chargers (type and connector).
+
+        **Requires permission:** `stations.view`
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      station_id:
+        custom: []
+        name: station_id
+        description: 'The ID of the station.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      station_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"success":true,"message":"Station.","data":{"station":{"id":1,"name":"Damascus Downtown Hub","description":"Central station serving downtown offices and residents.","address":"Shukri Al-Quwatli Street","city":"Damascus","latitude":"33.5138000","longitude":"36.2765000","working_hours":"24\/7","facilities":["Parking","WiFi","Restroom","Cafe"],"contact_info":"+963900000001","status":"active","created_at":"2026-10-23T23:54:05.000000Z","updated_at":"2026-10-23T23:54:05.000000Z","chargers_count":5,"maps_url":"https:\/\/www.google.com\/maps\/search\/?api=1&query=33.5138000,36.2765000","chargers":[{"id":1,"station_id":1,"charging_type_id":1,"connector_id":1,"code":"AC-07-T2","power_kw":"7.00","status":"maintenance","created_at":"2026-10-23T23:54:05.000000Z","updated_at":"2026-10-23T23:54:21.000000Z","charging_type":{"id":1,"code":"AC_7","name":"AC Standard","current":"AC","power_kw":"7.00"},"connector":{"id":1,"name":"Type 2","charging_current":"AC","max_power_kw":"22.00","status":"active"}},{"id":2,"station_id":1,"charging_type_id":2,"connector_id":1,"code":"AC-11-T2","power_kw":"11.00","status":"available","created_at":"2026-10-23T23:54:05.000000Z","updated_at":"2026-10-23T23:54:05.000000Z","charging_type":{"id":2,"code":"AC_11","name":"AC Standard","current":"AC","power_kw":"11.00"},"connector":{"id":1,"name":"Type 2","charging_current":"AC","max_power_kw":"22.00","status":"active"}},{"id":3,"station_id":1,"charging_type_id":3,"connector_id":1,"code":"AC-22-T2","power_kw":"22.00","status":"available","created_at":"2026-10-23T23:54:05.000000Z","updated_at":"2026-10-23T23:54:05.000000Z","charging_type":{"id":3,"code":"AC_22","name":"AC Fast","current":"AC","power_kw":"22.00"},"connector":{"id":1,"name":"Type 2","charging_current":"AC","max_power_kw":"22.00","status":"active"}},{"id":4,"station_id":1,"charging_type_id":4,"connector_id":2,"code":"DC-50-CCS","power_kw":"50.00","status":"available","created_at":"2026-10-23T23:54:05.000000Z","updated_at":"2026-10-23T23:54:05.000000Z","charging_type":{"id":4,"code":"DC_50","name":"DC Fast","current":"DC","power_kw":"50.00"},"connector":{"id":2,"name":"CCS2","charging_current":"DC","max_power_kw":"350.00","status":"active"}},{"id":5,"station_id":1,"charging_type_id":5,"connector_id":2,"code":"DC-100-CCS","power_kw":"100.00","status":"charging_completed","created_at":"2026-10-23T23:54:05.000000Z","updated_at":"2026-10-24T00:09:21.000000Z","charging_type":{"id":5,"code":"DC_100","name":"DC Fast","current":"DC","power_kw":"100.00"},"connector":{"id":2,"name":"CCS2","charging_current":"DC","max_power_kw":"350.00","status":"active"}}]}}}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PATCH
+    uri: 'api/v1/admin/stations/{station_id}'
+    metadata:
+      custom: []
+      groupName: 'Admin — Stations, chargers & pricing'
+      groupDescription: 'Charging infrastructure. Staff tied to a station (`station_id`) only see and manage their own station.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Update station'
+      description: |-
+        Includes status: active, maintenance, inactive.
+
+        **Requires permission:** `stations.update`
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      station_id:
+        custom: []
+        name: station_id
+        description: 'The ID of the station.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      station_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'Station name. Must not be greater than 255 characters.'
+        required: false
+        example: 'Mezzeh Charging Station'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      description:
+        custom: []
+        name: description
+        description: 'Short description.'
+        required: false
+        example: 'Six chargers next to the Mezzeh highway exit.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      address:
+        custom: []
+        name: address
+        description: 'Street address. Must not be greater than 255 characters.'
+        required: false
+        example: 'Baramkeh, Al-Thawra Street'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      city:
+        custom: []
+        name: city
+        description: 'City. Must not be greater than 100 characters.'
+        required: false
+        example: Damascus
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      latitude:
+        custom: []
+        name: latitude
+        description: 'Latitude for the map. This field is required when <code>longitude</code> is present. Must be between -90 and 90.'
+        required: false
+        example: 33.5138
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      longitude:
+        custom: []
+        name: longitude
+        description: 'Longitude for the map. This field is required when <code>latitude</code> is present. Must be between -180 and 180.'
+        required: false
+        example: 36.2765
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      working_hours:
+        custom: []
+        name: working_hours
+        description: 'Opening hours. Must not be greater than 255 characters.'
+        required: false
+        example: 24/7
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      facilities:
+        custom: []
+        name: facilities
+        description: 'Amenities on site. Must not be greater than 100 characters.'
+        required: false
+        example:
+          - parking
+          - cafe
+          - wifi
+        type: 'string[]'
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      contact_info:
+        custom: []
+        name: contact_info
+        description: 'Phone or email of the station. Must not be greater than 255 characters.'
+        required: false
+        example: '+963 11 000 0000'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      status:
+        custom: []
+        name: status
+        description: 'active, maintenance or inactive.'
+        required: false
+        example: maintenance
+        type: string
+        enumValues:
+          - active
+          - inactive
+          - maintenance
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      name: 'Mezzeh Charging Station'
+      description: 'Six chargers next to the Mezzeh highway exit.'
+      address: 'Baramkeh, Al-Thawra Street'
+      city: Damascus
+      latitude: 33.5138
+      longitude: 36.2765
+      working_hours: 24/7
+      facilities:
+        - parking
+        - cafe
+        - wifi
+      contact_info: '+963 11 000 0000'
+      status: maintenance
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/v1/admin/stations/{station_id}'
+    metadata:
+      custom: []
+      groupName: 'Admin — Stations, chargers & pricing'
+      groupDescription: 'Charging infrastructure. Staff tied to a station (`station_id`) only see and manage their own station.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Delete station'
+      description: |-
+        Refused while the station has history; set it to inactive instead.
+
+        **Requires permission:** `stations.delete`
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      station_id:
+        custom: []
+        name: station_id
+        description: 'The ID of the station.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      station_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/admin/chargers
+    metadata:
+      custom: []
+      groupName: 'Admin — Stations, chargers & pricing'
+      groupDescription: 'Charging infrastructure. Staff tied to a station (`station_id`) only see and manage their own station.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'List chargers'
+      description: '**Requires permission:** `chargers.view`'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      station_id:
+        custom: []
+        name: station_id
+        description: 'Only this station.'
+        required: false
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      status:
+        custom: []
+        name: status
+        description: 'Charger status.'
+        required: false
+        example: available
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanQueryParameters:
+      station_id: 1
+      status: available
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"success":true,"message":"Chargers.","data":{"chargers":{"current_page":1,"data":[{"id":2,"station_id":1,"charging_type_id":2,"connector_id":1,"code":"AC-11-T2","power_kw":"11.00","status":"available","created_at":"2026-10-23T23:54:05.000000Z","updated_at":"2026-10-23T23:54:05.000000Z","station":{"id":1,"name":"Damascus Downtown Hub","maps_url":null},"charging_type":{"id":2,"code":"AC_11","name":"AC Standard","current":"AC","power_kw":"11.00"},"connector":{"id":1,"name":"Type 2","charging_current":"AC","max_power_kw":"22.00","status":"active"}},{"id":3,"station_id":1,"charging_type_id":3,"connector_id":1,"code":"AC-22-T2","power_kw":"22.00","status":"available","created_at":"2026-10-23T23:54:05.000000Z","updated_at":"2026-10-23T23:54:05.000000Z","station":{"id":1,"name":"Damascus Downtown Hub","maps_url":null},"charging_type":{"id":3,"code":"AC_22","name":"AC Fast","current":"AC","power_kw":"22.00"},"connector":{"id":1,"name":"Type 2","charging_current":"AC","max_power_kw":"22.00","status":"active"}},{"id":4,"station_id":1,"charging_type_id":4,"connector_id":2,"code":"DC-50-CCS","power_kw":"50.00","status":"available","created_at":"2026-10-23T23:54:05.000000Z","updated_at":"2026-10-23T23:54:05.000000Z","station":{"id":1,"name":"Damascus Downtown Hub","maps_url":null},"charging_type":{"id":4,"code":"DC_50","name":"DC Fast","current":"DC","power_kw":"50.00"},"connector":{"id":2,"name":"CCS2","charging_current":"DC","max_power_kw":"350.00","status":"active"}}],"first_page_url":"http:\/\/localhost:8000\/api\/v1\/admin\/chargers?station_id=1&status=available&page=1","from":1,"last_page":1,"last_page_url":"http:\/\/localhost:8000\/api\/v1\/admin\/chargers?station_id=1&status=available&page=1","links":[{"url":null,"label":"&laquo; Previous","page":null,"active":false},{"url":"http:\/\/localhost:8000\/api\/v1\/admin\/chargers?station_id=1&status=available&page=1","label":"1","page":1,"active":true},{"url":null,"label":"Next &raquo;","page":null,"active":false}],"next_page_url":null,"path":"http:\/\/localhost:8000\/api\/v1\/admin\/chargers","per_page":15,"prev_page_url":null,"to":3,"total":3}}}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/admin/chargers
+    metadata:
+      custom: []
+      groupName: 'Admin — Stations, chargers & pricing'
+      groupDescription: 'Charging infrastructure. Staff tied to a station (`station_id`) only see and manage their own station.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Create charger'
+      description: |-
+        The connector must be active.
+
+        **Requires permission:** `chargers.create`
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      station_id:
+        custom: []
+        name: station_id
+        description: 'Station id. Must match an existing stored value.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      charging_type_id:
+        custom: []
+        name: charging_type_id
+        description: 'Charging type (AC_7 … DC_250) — sets the current and speed class. Must match an existing stored value.'
+        required: true
+        example: 5
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      connector_id:
+        custom: []
+        name: connector_id
+        description: 'Connector type id — must be active. Must match an existing stored value.'
+        required: true
+        example: 2
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      code:
+        custom: []
+        name: code
+        description: 'Unique charger code. Must not be greater than 50 characters.'
+        required: true
+        example: DC-50-CCS-2
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      power_kw:
+        custom: []
+        name: power_kw
+        description: 'Rated charger power in kW. Must be at least 1. Must not be greater than 400.'
+        required: true
+        example: 50
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      status:
+        custom: []
+        name: status
+        description: 'available, maintenance or out_of_service.'
+        required: false
+        example: available
+        type: string
+        enumValues:
+          - available
+          - maintenance
+          - out_of_service
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      station_id: 1
+      charging_type_id: 5
+      connector_id: 2
+      code: DC-50-CCS-2
+      power_kw: 50
+      status: available
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/admin/chargers/{charger_id}'
+    metadata:
+      custom: []
+      groupName: 'Admin — Stations, chargers & pricing'
+      groupDescription: 'Charging infrastructure. Staff tied to a station (`station_id`) only see and manage their own station.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Charger details'
+      description: '**Requires permission:** `chargers.view`'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      charger_id:
+        custom: []
+        name: charger_id
+        description: 'The ID of the charger.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      charger_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"success":true,"message":"Charger.","data":{"charger":{"id":1,"station_id":1,"charging_type_id":1,"connector_id":1,"code":"AC-07-T2","power_kw":"7.00","status":"maintenance","created_at":"2026-10-23T23:54:05.000000Z","updated_at":"2026-10-23T23:54:21.000000Z","station":{"id":1,"name":"Damascus Downtown Hub","maps_url":null},"charging_type":{"id":1,"code":"AC_7","name":"AC Standard","current":"AC","power_kw":"7.00"},"connector":{"id":1,"name":"Type 2","charging_current":"AC","max_power_kw":"22.00","status":"active"}}}}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PATCH
+    uri: 'api/v1/admin/chargers/{charger_id}'
+    metadata:
+      custom: []
+      groupName: 'Admin — Stations, chargers & pricing'
+      groupDescription: 'Charging infrastructure. Staff tied to a station (`station_id`) only see and manage their own station.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Update charger'
+      description: '**Requires permission:** `chargers.update`'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      charger_id:
+        custom: []
+        name: charger_id
+        description: 'The ID of the charger.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      charger_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      charging_type_id:
+        custom: []
+        name: charging_type_id
+        description: 'Charging type (AC_7 … DC_250) — sets the current and speed class. Must match an existing stored value.'
+        required: false
+        example: 5
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      connector_id:
+        custom: []
+        name: connector_id
+        description: 'Connector type id — must be active. Must match an existing stored value.'
+        required: false
+        example: 2
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      code:
+        custom: []
+        name: code
+        description: 'Unique charger code. Must not be greater than 50 characters.'
+        required: false
+        example: DC-50-CCS-2
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      power_kw:
+        custom: []
+        name: power_kw
+        description: 'Rated charger power in kW. Must be at least 1. Must not be greater than 400.'
+        required: false
+        example: 50
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      status:
+        custom: []
+        name: status
+        description: 'available, maintenance or out_of_service.'
+        required: false
+        example: maintenance
+        type: string
+        enumValues:
+          - available
+          - maintenance
+          - out_of_service
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      charging_type_id: 5
+      connector_id: 2
+      code: DC-50-CCS-2
+      power_kw: 50
+      status: maintenance
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/v1/admin/chargers/{charger_id}'
+    metadata:
+      custom: []
+      groupName: 'Admin — Stations, chargers & pricing'
+      groupDescription: 'Charging infrastructure. Staff tied to a station (`station_id`) only see and manage their own station.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Delete charger'
+      description: '**Requires permission:** `chargers.delete`'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      charger_id:
+        custom: []
+        name: charger_id
+        description: 'The ID of the charger.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      charger_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/admin/pricing
+    metadata:
+      custom: []
+      groupName: 'Admin — Stations, chargers & pricing'
+      groupDescription: 'Charging infrastructure. Staff tied to a station (`station_id`) only see and manage their own station.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: Pricing
+      description: |-
+        Price per kWh for AC and DC charging.
+
+        **Requires permission:** `pricing.view`
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"success":true,"message":"Pricing.","data":{"pricing":[{"id":1,"current":"AC","price_per_kwh":"0.25","created_at":"2026-10-23T23:54:05.000000Z","updated_at":"2026-10-23T23:54:05.000000Z"},{"id":2,"current":"DC","price_per_kwh":"0.40","created_at":"2026-10-23T23:54:05.000000Z","updated_at":"2026-10-23T23:54:05.000000Z"}]}}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PATCH
+    uri: 'api/v1/admin/pricing/{pricing_id}'
+    metadata:
+      custom: []
+      groupName: 'Admin — Stations, chargers & pricing'
+      groupDescription: 'Charging infrastructure. Staff tied to a station (`station_id`) only see and manage their own station.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Update price'
+      description: |-
+        Applies to sessions started after the change; running sessions keep their price.
+
+        **Requires permission:** `pricing.update`
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      pricing_id:
+        custom: []
+        name: pricing_id
+        description: 'The ID of the pricing.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      pricing_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      price_per_kwh:
+        custom: []
+        name: price_per_kwh
+        description: 'New price per kWh in USD. Must be at least 0.01. Must not be greater than 100.'
+        required: true
+        example: 0.4
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      price_per_kwh: 0.4
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/v1/admin/chargers/{charger_id}/report-issue'
+    metadata:
+      custom: []
+      groupName: 'Admin — Stations, chargers & pricing'
+      groupDescription: 'Charging infrastructure. Staff tied to a station (`station_id`) only see and manage their own station.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Report charger issue'
+      description: |-
+        Opens a support ticket for the charger and can switch it to `maintenance`.
+
+        **Requires permission:** `chargers.update`
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      charger_id:
+        custom: []
+        name: charger_id
+        description: 'The ID of the charger.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      charger_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      description:
+        custom: []
+        name: description
+        description: 'Must not be greater than 2000 characters.'
+        required: true
+        example: 'Eius et animi quos velit et.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      set_maintenance:
+        custom: []
+        name: set_maintenance
+        description: 'Also switch an available charger to `maintenance`.'
+        required: false
+        example: true
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      description: 'Eius et animi quos velit et.'
+      set_maintenance: true
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/admin/charging-types
+    metadata:
+      custom: []
+      groupName: 'Admin — Stations, chargers & pricing'
+      groupDescription: 'Charging infrastructure. Staff tied to a station (`station_id`) only see and manage their own station.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'List charging types'
+      description: |-
+        The fixed AC/DC power levels (7–250 kW) a charger can be created with.
+
+        **Requires permission:** `chargers.view`
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"success":true,"message":"Charging types.","data":{"charging_types":[{"id":1,"code":"AC_7","name":"AC Standard","current":"AC","power_kw":"7.00"},{"id":2,"code":"AC_11","name":"AC Standard","current":"AC","power_kw":"11.00"},{"id":3,"code":"AC_22","name":"AC Fast","current":"AC","power_kw":"22.00"},{"id":4,"code":"DC_50","name":"DC Fast","current":"DC","power_kw":"50.00"},{"id":5,"code":"DC_100","name":"DC Fast","current":"DC","power_kw":"100.00"},{"id":6,"code":"DC_150","name":"DC Fast","current":"DC","power_kw":"150.00"},{"id":7,"code":"DC_250","name":"DC Ultra Fast","current":"DC","power_kw":"250.00"}]}}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/admin/connectors
+    metadata:
+      custom: []
+      groupName: 'Admin — Stations, chargers & pricing'
+      groupDescription: 'Charging infrastructure. Staff tied to a station (`station_id`) only see and manage their own station.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'List connectors'
+      description: |-
+        With how many chargers and vehicles use each one.
+
+        **Requires permission:** `chargers.view`
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"success":true,"message":"Connectors.","data":{"connectors":[{"id":1,"name":"Type 2","charging_current":"AC","max_power_kw":"22.00","status":"active","chargers_count":3,"vehicles_count":30},{"id":2,"name":"CCS2","charging_current":"DC","max_power_kw":"350.00","status":"active","chargers_count":4,"vehicles_count":24},{"id":3,"name":"CHAdeMO","charging_current":"DC","max_power_kw":"150.00","status":"active","chargers_count":2,"vehicles_count":6}]}}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/admin/connectors
+    metadata:
+      custom: []
+      groupName: 'Admin — Stations, chargers & pricing'
+      groupDescription: 'Charging infrastructure. Staff tied to a station (`station_id`) only see and manage their own station.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Create connector'
+      description: |-
+        Type (name), AC/DC current, max power and status.
+
+        **Requires permission:** `chargers.create`
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'Connector type name. Must not be greater than 50 characters.'
+        required: true
+        example: GB/T
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      charging_current:
+        custom: []
+        name: charging_current
+        description: 'AC or DC.'
+        required: true
+        example: DC
+        type: string
+        enumValues:
+          - AC
+          - DC
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      max_power_kw:
+        custom: []
+        name: max_power_kw
+        description: 'Highest power the connector standard supports (kW). Must be at least 1. Must not be greater than 400.'
+        required: true
+        example: 250
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      status:
+        custom: []
+        name: status
+        description: 'active or inactive (inactive types cannot be used for new chargers).'
+        required: false
+        example: active
+        type: string
+        enumValues:
+          - active
+          - inactive
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      name: GB/T
+      charging_current: DC
+      max_power_kw: 250
+      status: active
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PATCH
+    uri: 'api/v1/admin/connectors/{connector_id}'
+    metadata:
+      custom: []
+      groupName: 'Admin — Stations, chargers & pricing'
+      groupDescription: 'Charging infrastructure. Staff tied to a station (`station_id`) only see and manage their own station.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Update connector'
+      description: |-
+        AC/DC cannot change while chargers use the connector.
+
+        **Requires permission:** `chargers.update`
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      connector_id:
+        custom: []
+        name: connector_id
+        description: 'The ID of the connector.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      connector_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'Connector type name. Must not be greater than 50 characters.'
+        required: false
+        example: GB/T
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      charging_current:
+        custom: []
+        name: charging_current
+        description: 'AC or DC.'
+        required: false
+        example: DC
+        type: string
+        enumValues:
+          - AC
+          - DC
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      max_power_kw:
+        custom: []
+        name: max_power_kw
+        description: 'Highest power the connector standard supports (kW). Must be at least 1. Must not be greater than 400.'
+        required: false
+        example: 250
+        type: number
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      status:
+        custom: []
+        name: status
+        description: 'active or inactive (inactive types cannot be used for new chargers).'
+        required: false
+        example: inactive
+        type: string
+        enumValues:
+          - active
+          - inactive
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      name: GB/T
+      charging_current: DC
+      max_power_kw: 250
+      status: inactive
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/v1/admin/connectors/{connector_id}'
+    metadata:
+      custom: []
+      groupName: 'Admin — Stations, chargers & pricing'
+      groupDescription: 'Charging infrastructure. Staff tied to a station (`station_id`) only see and manage their own station.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Delete connector'
+      description: |-
+        Refused while chargers or vehicles use it — set it to inactive instead.
+
+        **Requires permission:** `chargers.delete`
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      connector_id:
+        custom: []
+        name: connector_id
+        description: 'The ID of the connector.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      connector_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null

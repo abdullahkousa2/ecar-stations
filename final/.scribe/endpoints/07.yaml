@@ -1,0 +1,518 @@
+name: 'Admin — Support, reviews & broadcasts'
+description: 'Ticket handling, review moderation and broadcast notifications.'
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/admin/notifications
+    metadata:
+      custom: []
+      groupName: 'Admin — Support, reviews & broadcasts'
+      groupDescription: 'Ticket handling, review moderation and broadcast notifications.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Broadcast notification'
+      description: |-
+        To all active drivers or selected users — stored in their inbox and pushed through FCM.
+
+        **Requires permission:** `users.update`
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      title:
+        custom: []
+        name: title
+        description: 'Notification title. Must not be greater than 255 characters.'
+        required: true
+        example: 'Planned maintenance'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      body:
+        custom: []
+        name: body
+        description: 'Notification text. Must not be greater than 1000 characters.'
+        required: true
+        example: 'Mezzeh station closes early tonight for maintenance.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      target:
+        custom: []
+        name: target
+        description: 'all (every active driver) or users (the ids in `user_ids`).'
+        required: true
+        example: all
+        type: string
+        enumValues:
+          - users
+          - all
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      user_ids:
+        custom: []
+        name: user_ids
+        description: 'Recipient user ids (when `target` is `users`). Must match an existing stored value.'
+        required: false
+        example:
+          - 22
+          - 23
+        type: 'integer[]'
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      title: 'Planned maintenance'
+      body: 'Mezzeh station closes early tonight for maintenance.'
+      target: all
+      user_ids:
+        - 22
+        - 23
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/admin/tickets
+    metadata:
+      custom: []
+      groupName: 'Admin — Support, reviews & broadcasts'
+      groupDescription: 'Ticket handling, review moderation and broadcast notifications.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'List tickets'
+      description: '**Requires permission:** `tickets.view`'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      status:
+        custom: []
+        name: status
+        description: 'open, in_progress, resolved or closed.'
+        required: false
+        example: open
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      category:
+        custom: []
+        name: category
+        description: 'charger, payment, reservation, account or other.'
+        required: false
+        example: charger
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      assigned_to:
+        custom: []
+        name: assigned_to
+        description: 'Tickets assigned to this staff member.'
+        required: false
+        example: 2
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      mine:
+        custom: []
+        name: mine
+        description: 'Only tickets assigned to me.'
+        required: false
+        example: true
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanQueryParameters:
+      status: open
+      category: charger
+      assigned_to: 2
+      mine: true
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"success":true,"message":"Tickets.","data":{"tickets":{"current_page":1,"data":[],"first_page_url":"http:\/\/localhost:8000\/api\/v1\/admin\/tickets?status=open&category=charger&assigned_to=2&mine=1&page=1","from":null,"last_page":1,"last_page_url":"http:\/\/localhost:8000\/api\/v1\/admin\/tickets?status=open&category=charger&assigned_to=2&mine=1&page=1","links":[{"url":null,"label":"&laquo; Previous","page":null,"active":false},{"url":"http:\/\/localhost:8000\/api\/v1\/admin\/tickets?status=open&category=charger&assigned_to=2&mine=1&page=1","label":"1","page":1,"active":true},{"url":null,"label":"Next &raquo;","page":null,"active":false}],"next_page_url":null,"path":"http:\/\/localhost:8000\/api\/v1\/admin\/tickets","per_page":15,"prev_page_url":null,"to":null,"total":0}}}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: 'api/v1/admin/tickets/{ticket_id}'
+    metadata:
+      custom: []
+      groupName: 'Admin — Support, reviews & broadcasts'
+      groupDescription: 'Ticket handling, review moderation and broadcast notifications.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Ticket details'
+      description: '**Requires permission:** `tickets.view`'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      ticket_id:
+        custom: []
+        name: ticket_id
+        description: 'The ID of the ticket.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      ticket_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"success":true,"message":"Ticket.","data":{"ticket":{"id":1,"user_id":4,"assigned_to":null,"category":"charger","subject":"Charger stopped mid-session","description":"The charger stopped at 60% and I had to start a new session.","station_id":1,"charging_session_id":41,"status":"open","closed_at":null,"created_at":"2026-10-08T14:54:21.000000Z","updated_at":"2026-10-08T14:54:21.000000Z","user":{"id":4,"full_name":"Ahmad Haddad","phone":"0944000001","email":null},"assignee":null,"station":{"id":1,"name":"Damascus Downtown Hub","maps_url":null},"charging_session":{"id":41,"user_id":4,"vehicle_id":1,"station_id":1,"charger_id":1,"reservation_id":null,"start_time":"2026-09-06T16:39:00.000000Z","end_time":"2026-09-06T22:33:00.000000Z","departed_at":"2026-09-06T22:47:00.000000Z","overstay_notified_at":null,"start_soc":"31.00","target_soc":"86.00","current_soc":"86.00","energy_consumed_kwh":"41.25","charging_power_kw":"7.00","price_per_kwh":"0.25","total_cost":"10.31","status":"completed","created_at":"2026-09-06T16:39:00.000000Z","updated_at":"2026-09-06T16:39:00.000000Z","duration_minutes":354,"grace_ends_at":null},"replies":[]}}}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PATCH
+    uri: 'api/v1/admin/tickets/{ticket_id}'
+    metadata:
+      custom: []
+      groupName: 'Admin — Support, reviews & broadcasts'
+      groupDescription: 'Ticket handling, review moderation and broadcast notifications.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Update ticket'
+      description: |-
+        Status, category and assignee (the assignee must be support staff).
+
+        **Requires permission:** `tickets.update`
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      ticket_id:
+        custom: []
+        name: ticket_id
+        description: 'The ID of the ticket.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      ticket_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      status:
+        custom: []
+        name: status
+        description: 'open, in_progress, resolved or closed.'
+        required: false
+        example: in_progress
+        type: string
+        enumValues:
+          - open
+          - in_progress
+          - resolved
+          - closed
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      category:
+        custom: []
+        name: category
+        description: 'charger, payment, reservation, account or other.'
+        required: false
+        example: charger
+        type: string
+        enumValues:
+          - charger
+          - payment
+          - reservation
+          - account
+          - other
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      assigned_to:
+        custom: []
+        name: assigned_to
+        description: 'Support staff member to assign (user id). Must match an existing stored value.'
+        required: false
+        example: 20
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      status: in_progress
+      category: charger
+      assigned_to: 20
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: 'api/v1/admin/tickets/{ticket_id}/reply'
+    metadata:
+      custom: []
+      groupName: 'Admin — Support, reviews & broadcasts'
+      groupDescription: 'Ticket handling, review moderation and broadcast notifications.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Reply to ticket'
+      description: |-
+        The driver is notified.
+
+        **Requires permission:** `tickets.update`
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      ticket_id:
+        custom: []
+        name: ticket_id
+        description: 'The ID of the ticket.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      ticket_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      message:
+        custom: []
+        name: message
+        description: 'Message text. Must not be greater than 5000 characters.'
+        required: true
+        example: 'The charger stopped at 45% and would not restart.'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      message: 'The charger stopped at 45% and would not restart.'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - GET
+    uri: api/v1/admin/reviews
+    metadata:
+      custom: []
+      groupName: 'Admin — Support, reviews & broadcasts'
+      groupDescription: 'Ticket handling, review moderation and broadcast notifications.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'List reviews'
+      description: '**Requires permission:** `stations.view`'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      station_id:
+        custom: []
+        name: station_id
+        description: 'Only this station.'
+        required: false
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      rating:
+        custom: []
+        name: rating
+        description: 'Only this star rating (1-5).'
+        required: false
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanQueryParameters:
+      station_id: 1
+      rating: 1
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        custom: []
+        status: 200
+        content: '{"success":true,"message":"Reviews.","data":{"reviews":{"current_page":1,"data":[],"first_page_url":"http:\/\/localhost:8000\/api\/v1\/admin\/reviews?station_id=1&rating=1&page=1","from":null,"last_page":1,"last_page_url":"http:\/\/localhost:8000\/api\/v1\/admin\/reviews?station_id=1&rating=1&page=1","links":[{"url":null,"label":"&laquo; Previous","page":null,"active":false},{"url":"http:\/\/localhost:8000\/api\/v1\/admin\/reviews?station_id=1&rating=1&page=1","label":"1","page":1,"active":true},{"url":null,"label":"Next &raquo;","page":null,"active":false}],"next_page_url":null,"path":"http:\/\/localhost:8000\/api\/v1\/admin\/reviews","per_page":15,"prev_page_url":null,"to":null,"total":0}}}'
+        headers:
+          cache-control: 'no-cache, private'
+          content-type: application/json
+          access-control-allow-origin: '*'
+        description: null
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: 'api/v1/admin/reviews/{review_id}'
+    metadata:
+      custom: []
+      groupName: 'Admin — Support, reviews & broadcasts'
+      groupDescription: 'Ticket handling, review moderation and broadcast notifications.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Delete review'
+      description: |-
+        Moderation.
+
+        **Requires permission:** `stations.update`
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      review_id:
+        custom: []
+        name: review_id
+        description: 'The ID of the review.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      review_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null

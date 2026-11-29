@@ -1,0 +1,192 @@
+name: Profile
+description: 'The signed-in user (driver or admin) manages their own account.'
+endpoints:
+  -
+    custom: []
+    httpMethods:
+      - PATCH
+    uri: api/v1/profile
+    metadata:
+      custom: []
+      groupName: Profile
+      groupDescription: 'The signed-in user (driver or admin) manages their own account.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Update profile'
+      description: 'Name, phone, email, and (drivers only) `two_factor_enabled`. A new phone must be re-verified by OTP; a new admin email must be re-confirmed by link. The response lists these in `notices`.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      full_name:
+        custom: []
+        name: full_name
+        description: 'Full name. Must not be greater than 255 characters.'
+        required: false
+        example: 'Ahmad Haddad'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      phone:
+        custom: []
+        name: phone
+        description: "Mobile number — the driver's login identifier. Must not be greater than 20 characters."
+        required: false
+        example: '0944000001'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      email:
+        custom: []
+        name: email
+        description: "Email address — the admin's login identifier. Must be a valid email address. Must not be greater than 255 characters."
+        required: false
+        example: admin@ecarstations.test
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      two_factor_enabled:
+        custom: []
+        name: two_factor_enabled
+        description: 'Ask for an SMS code on every login.'
+        required: false
+        example: true
+        type: boolean
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      full_name: 'Ahmad Haddad'
+      phone: '0944000001'
+      email: admin@ecarstations.test
+      two_factor_enabled: true
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PUT
+    uri: api/v1/profile/password
+    metadata:
+      custom: []
+      groupName: Profile
+      groupDescription: 'The signed-in user (driver or admin) manages their own account.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Change password'
+      description: 'Requires the current password. Signs out every other device, keeping the current one.'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      current_password:
+        custom: []
+        name: current_password
+        description: 'The password in use now.'
+        required: true
+        example: password
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      password:
+        custom: []
+        name: password
+        description: 'At least 8 characters. Send `password_confirmation` with the same value where a new password is set. The value and <code>current_password</code> must be different. Must be at least 8 characters.'
+        required: true
+        example: password
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      current_password: password
+      password: password
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - DELETE
+    uri: api/v1/profile
+    metadata:
+      custom: []
+      groupName: Profile
+      groupDescription: 'The signed-in user (driver or admin) manages their own account.'
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Delete account'
+      description: 'Drivers only. Refused while a session is active or unpaid. Cancels upcoming reservations, revokes tokens and frees the phone/email (soft delete: `status = deleted`, history kept for reports).'
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_ACCESS_TOKEN}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      password:
+        custom: []
+        name: password
+        description: 'At least 8 characters. Send `password_confirmation` with the same value where a new password is set.'
+        required: true
+        example: password
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      password: password
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 3|6WSGcl0IXMoqnF2MA3bIedVVGpwFKJ2bl0NwCMVcf5b9943e'
+    controller: null
+    method: null
+    route: null

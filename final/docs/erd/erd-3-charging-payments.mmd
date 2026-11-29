@@ -1,0 +1,101 @@
+erDiagram
+    users {
+        bigint id PK
+    }
+    vehicles {
+        bigint id PK
+    }
+    stations {
+        bigint id PK
+    }
+    chargers {
+        bigint id PK
+    }
+    reservations {
+        bigint id PK
+        bigint user_id FK
+        bigint vehicle_id FK
+        bigint station_id FK
+        bigint charger_id FK
+        datetime start_time
+        datetime end_time
+        enum status "pending|confirmed|cancelled|expired|completed"
+        timestamp reminded_at "nullable"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    charging_sessions {
+        bigint id PK
+        bigint user_id FK
+        bigint vehicle_id FK
+        bigint station_id FK
+        bigint charger_id FK
+        bigint reservation_id FK "nullable"
+        datetime start_time "nullable"
+        datetime end_time "nullable"
+        timestamp departed_at "nullable"
+        timestamp overstay_notified_at "nullable"
+        decimal start_soc
+        decimal target_soc
+        decimal current_soc "nullable"
+        decimal energy_consumed_kwh
+        decimal charging_power_kw
+        decimal price_per_kwh
+        decimal total_cost
+        enum status "pending|active|completed|cancelled|failed"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    payments {
+        bigint id PK
+        bigint user_id FK
+        bigint charging_session_id FK "nullable"
+        enum type "charging|wallet_deposit"
+        decimal amount
+        enum method "wallet|cash|stripe nullable"
+        enum status "pending|paid|failed|refunded"
+        varchar transaction_reference UK "nullable"
+        timestamp paid_at "nullable"
+        timestamp refunded_at "nullable"
+        varchar refund_reason "nullable"
+        varchar refund_reference "nullable"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    wallets {
+        bigint id PK
+        bigint user_id FK,UK
+        decimal balance
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    wallet_transactions {
+        bigint id PK
+        bigint wallet_id FK
+        enum type "deposit|charging_payment|refund|adjustment"
+        enum direction "credit|debit"
+        decimal amount
+        decimal balance_after
+        varchar reference "nullable"
+        varchar description "nullable"
+        bigint performed_by FK "nullable"
+        timestamp created_at "nullable"
+        timestamp updated_at "nullable"
+    }
+    stations ||--o{ chargers : "hosts"
+    chargers ||--o{ charging_sessions : "used in"
+    reservations |o--o{ charging_sessions : "starts"
+    stations ||--o{ charging_sessions : "at"
+    users ||--o{ charging_sessions : "charges"
+    vehicles ||--o{ charging_sessions : "charged in"
+    charging_sessions |o--o{ payments : "billed by"
+    users ||--o{ payments : "pays"
+    chargers ||--o{ reservations : "reserved in"
+    stations ||--o{ reservations : "at"
+    users ||--o{ reservations : "books"
+    vehicles ||--o{ reservations : "for"
+    stations |o--o{ users : "staff of"
+    users ||--o{ vehicles : "owns"
+    users ||--o{ wallets : "has"
+    users |o--o{ wallet_transactions : "performed"
+    wallets ||--o{ wallet_transactions : "records"
