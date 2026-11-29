@@ -334,7 +334,7 @@ function CodeStep({ email, password, onBack }) {
             ),
             path: (
               <code dir="ltr" className="rounded bg-surface-2 px-1 py-0.5 text-fg">
-                D:\backend-project\final
+                D:\backend-project\backend
               </code>
             ),
           })}
