@@ -52,7 +52,9 @@ export async function enablePush() {
   const m = await loadMessaging()
   if (!m) throw new Error('This browser doesn’t support web push.')
 
-  const registration = await navigator.serviceWorker.register('/firebase-messaging-sw.js')
+  // The worker can't read .env, so it gets the (public) web config through its URL.
+  const workerConfig = new URLSearchParams(Object.entries(config).filter(([, value]) => value))
+  const registration = await navigator.serviceWorker.register(`/firebase-messaging-sw.js?${workerConfig}`)
   await navigator.serviceWorker.ready // the worker must be active before asking for a token
   const token = await m.getToken(m.instance, { vapidKey: VAPID_KEY, serviceWorkerRegistration: registration })
   if (!token) throw new Error('Firebase did not return a token. Try Chrome or Firefox.')

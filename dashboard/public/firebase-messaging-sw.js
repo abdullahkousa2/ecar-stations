@@ -1,16 +1,19 @@
-// Firebase Cloud Messaging service worker for the dashboard — shows pushes while the
+// Firebase Cloud Messaging service worker for the dashboard: shows pushes while the
 // dashboard tab is in the background or closed. Must be served from the site root
-// (http://localhost:5173/firebase-messaging-sw.js). The config below is public web config.
+// (http://localhost:5173/firebase-messaging-sw.js).
 importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js')
 importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js')
 
+// The Firebase web config comes from dashboard/.env and is passed in this worker's URL when
+// src/lib/push.js registers it, so no key is written in this file.
+const params = new URL(self.location.href).searchParams
 firebase.initializeApp({
-  apiKey: 'AIzaSyDHzn0yi22hO2J6P7hM7WxtSNhYxDKddvA',
-  authDomain: 'ecar-stations.firebaseapp.com',
-  projectId: 'ecar-stations',
-  storageBucket: 'ecar-stations.firebasestorage.app',
-  messagingSenderId: '167603710576',
-  appId: '1:167603710576:web:c1c62e016954e0ce7b62b5',
+  apiKey: params.get('apiKey'),
+  authDomain: params.get('authDomain'),
+  projectId: params.get('projectId'),
+  storageBucket: params.get('storageBucket'),
+  messagingSenderId: params.get('messagingSenderId'),
+  appId: params.get('appId'),
 })
 
 // Messages with a "notification" payload are displayed automatically by the SDK.
